@@ -15,7 +15,7 @@ export const SERVICES = [
   { slug: "operation-maintenance", icon: Wrench, title: "Operation & Maintenance", desc: "Long-term O&M contracts and performance guarantee services." },
 ];
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   component: ServicesIndex,
   head: () => ({
     meta: [
