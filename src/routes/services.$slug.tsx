@@ -1,19 +1,20 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
-import { SERVICES } from "./services.index";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/services/$slug")({
   component: ServiceDetail,
-  loader: ({ params }) => {
-    const svc = SERVICES.find((s) => s.slug === params.slug);
-    if (!svc) throw notFound();
-    return { svc: { slug: svc.slug, title: svc.title, desc: svc.desc } };
+  loader: async ({ params }) => {
+    const { data } = await supabase.from("services").select("*").eq("slug", params.slug).eq("published", true).maybeSingle();
+    if (!data) throw notFound();
+    const { data: related } = await supabase.from("services").select("slug,title").eq("published", true).neq("slug", params.slug).order("display_order").limit(4);
+    return { svc: data, related: related || [] };
   },
   head: ({ loaderData }) => ({
     meta: loaderData ? [
       { title: `${loaderData.svc.title} — Mahaveer Power Solutions` },
-      { name: "description", content: loaderData.svc.desc },
+      { name: "description", content: loaderData.svc.summary || loaderData.svc.title },
     ] : [],
   }),
   notFoundComponent: () => (
@@ -26,19 +27,19 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetail() {
-  const { svc } = Route.useLoaderData();
-  const scope = ["Design & engineering", "Procurement & logistics", "Site execution & QA/QC", "Commissioning & handover"];
+  const { svc, related } = Route.useLoaderData();
+  const scope = (svc.scope_points && svc.scope_points.length ? svc.scope_points : ["Design & engineering", "Procurement & logistics", "Site execution & QA/QC", "Commissioning & handover"]) as string[];
   const process = ["Feasibility & site survey", "Detailed engineering", "Procurement", "Construction & installation", "Testing & commissioning", "O&M handover"];
 
   return (
     <>
-      <PageHero eyebrow="Service" title={svc.title} description={svc.desc} />
+      <PageHero eyebrow="Service" title={svc.title} description={svc.summary || ""} />
 
       <section className="py-20">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5 text-muted-foreground leading-relaxed">
             <h2 className="text-2xl font-bold text-navy-deep">Overview</h2>
-            <p>Mahaveer Power Solutions delivers {svc.title.toLowerCase()} scopes with dedicated engineering, procurement and construction teams operating to international standards. We combine deep field experience with disciplined project management to deliver on schedule, safely, and to the highest quality benchmarks.</p>
+            <p>{svc.body_md || `Mahaveer Power Solutions delivers ${svc.title.toLowerCase()} scopes with dedicated engineering, procurement and construction teams operating to international standards.`}</p>
 
             <h2 className="pt-4 text-2xl font-bold text-navy-deep">Scope of Work</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -68,7 +69,7 @@ function ServiceDetail() {
               <div className="mt-8 border-t border-border pt-6">
                 <div className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Related</div>
                 <ul className="mt-3 space-y-2">
-                  {SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 4).map((s) => (
+                  {related.map((s: { slug: string; title: string }) => (
                     <li key={s.slug}>
                       <Link to="/services/$slug" params={{ slug: s.slug }} className="text-sm text-navy-deep hover:text-gold">→ {s.title}</Link>
                     </li>
