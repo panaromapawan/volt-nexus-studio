@@ -12,6 +12,9 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
 
+  /* ----------------------------- */
+  /*  DESIGN TOKENS               */
+  /* ----------------------------- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -32,15 +35,22 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* Brand */
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-navy-foreground: var(--navy-foreground);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
+
+  /* Additional shades used in new design */
+  --color-navy-light: var(--navy-light);
+  --color-navy-dark: var(--navy-dark);
+  --color-navy-border: var(--navy-border);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
   --color-surface-blue: var(--surface-blue);
 
+  /* Typography */
   --font-display: "Barlow", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -48,69 +58,69 @@
 :root {
   --radius: 0.5rem;
 
-  /* Corporate light palette */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2 0.03 250);
+  /* Light theme (main) */
+  --background: #F4F6F8;          /* page background */
+  --foreground: #07172C;           /* main text */
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.03 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.03 250);
+  --card: #ffffff;
+  --card-foreground: #07172C;
+  --popover: #ffffff;
+  --popover-foreground: #07172C;
 
-  /* Primary = deep navy (from logo/hero) */
-  --navy-deep: oklch(0.18 0.05 255);
-  --navy: oklch(0.24 0.06 255);
-  --navy-foreground: oklch(0.98 0.005 250);
+  /* Navy palette */
+  --navy-deep: #07172C;           /* darkest navy (hero bg, footer bg) */
+  --navy: #0D223F;                /* medium dark navy (cards, glass) */
+  --navy-light: #16365F;          /* lighter navy (borders, hover) */
+  --navy-foreground: #ffffff;
 
-  --primary: oklch(0.24 0.06 255);
-  --primary-foreground: oklch(0.98 0.005 250);
+  /* Gold */
+  --gold: #FDBA2D;
+  --gold-foreground: #07172C;     /* text on gold */
 
-  /* Gold accent (from logo) */
-  --gold: oklch(0.78 0.15 75);
-  --gold-foreground: oklch(0.2 0.05 255);
+  /* Accents */
+  --primary: #07172C;             /* primary button bg? we use gold for primary, but define navy as primary for consistency */
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.96 0.01 250);
-  --secondary-foreground: oklch(0.24 0.06 255);
-  --muted: oklch(0.965 0.008 250);
-  --muted-foreground: oklch(0.5 0.03 250);
-  --accent: oklch(0.95 0.02 250);
-  --accent-foreground: oklch(0.24 0.06 255);
+  --secondary: #F4F6F8;
+  --secondary-foreground: #07172C;
 
-  --surface: oklch(1 0 0);
-  --surface-alt: oklch(0.975 0.005 250);
-  --surface-blue: oklch(0.965 0.015 245);
+  --muted: #F4F6F8;
+  --muted-foreground: rgba(7, 23, 44, 0.7);
 
-  --destructive: oklch(0.58 0.22 27);
-  --destructive-foreground: oklch(0.98 0.005 250);
-  --border: oklch(0.9 0.015 250);
-  --input: oklch(0.9 0.015 250);
-  --ring: oklch(0.5 0.08 255);
+  --accent: #0D223F;
+  --accent-foreground: #FDBA2D;
 
-  --chart-1: oklch(0.55 0.15 255);
-  --chart-2: oklch(0.7 0.12 190);
-  --chart-3: oklch(0.78 0.15 75);
-  --chart-4: oklch(0.4 0.1 260);
-  --chart-5: oklch(0.6 0.15 210);
+  /* Surface shades */
+  --surface: #ffffff;
+  --surface-alt: #F4F6F8;
+  --surface-blue: #F0F3F8; /* slightly blue-ish tint if needed */
+
+  --destructive: #D32F2F;
+  --destructive-foreground: #ffffff;
+  --border: rgba(7, 23, 44, 0.12);
+  --input: rgba(7, 23, 44, 0.15);
+  --ring: #FDBA2D;
 }
 
 .dark {
-  --background: oklch(0.15 0.04 255);
-  --foreground: oklch(0.98 0.005 250);
-  --card: oklch(0.2 0.05 255);
-  --card-foreground: oklch(0.98 0.005 250);
-  --popover: oklch(0.2 0.05 255);
-  --popover-foreground: oklch(0.98 0.005 250);
-  --primary: oklch(0.78 0.15 75);
-  --primary-foreground: oklch(0.18 0.05 255);
-  --secondary: oklch(0.28 0.05 255);
-  --secondary-foreground: oklch(0.98 0.005 250);
-  --muted: oklch(0.28 0.05 255);
-  --muted-foreground: oklch(0.72 0.02 250);
-  --accent: oklch(0.3 0.06 255);
-  --accent-foreground: oklch(0.98 0.005 250);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.1 255);
+  /* Dark theme not used but defined for completeness */
+  --background: #040E1B;
+  --foreground: #ffffff;
+  --card: #0D223F;
+  --card-foreground: #ffffff;
+  --popover: #0D223F;
+  --popover-foreground: #ffffff;
+  --primary: #FDBA2D;
+  --primary-foreground: #07172C;
+  --secondary: #16365F;
+  --secondary-foreground: #ffffff;
+  --muted: #16365F;
+  --muted-foreground: rgba(255,255,255,0.7);
+  --accent: #0D223F;
+  --accent-foreground: #FDBA2D;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.15);
+  --ring: #FDBA2D;
 }
 
 @layer base {
@@ -134,13 +144,62 @@
     letter-spacing: -0.01em;
     color: var(--color-navy-deep);
   }
+
+  /* ----------------------------- */
+  /*  Marquee animation            */
+  /* ----------------------------- */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee {
+    animation: marquee 30s linear infinite;
+    width: max-content;
+    display: flex;
+    gap: 4rem; /* gap-16 */
+  }
+
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* ----------------------------- */
+  /*  Scroll‑reveal animation      */
+  /* ----------------------------- */
+  @keyframes revealFadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    will-change: opacity, transform;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @utility container-page {
   width: 100%;
   margin-inline: auto;
   padding-inline: 1.25rem;
-  max-width: 80rem;
+  max-width: 80rem; /* 1280px, matches max-w-7xl but you can change to 1600px if needed */
 }
 
 @utility eyebrow {

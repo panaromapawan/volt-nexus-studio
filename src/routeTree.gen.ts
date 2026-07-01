@@ -19,6 +19,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BackupindexRouteImport } from './routes/backupindex'
+import { Route as Backup_rootRouteImport } from './routes/backup_root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -77,6 +79,16 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BackupindexRoute = BackupindexRouteImport.update({
+  id: '/backupindex',
+  path: '/backupindex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Backup_rootRoute = Backup_rootRouteImport.update({
+  id: '/backup_root',
+  path: '/backup_root',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -116,6 +128,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/backup_root': typeof Backup_rootRoute
+  '/backupindex': typeof BackupindexRoute
   '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -134,6 +148,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/backup_root': typeof Backup_rootRoute
+  '/backupindex': typeof BackupindexRoute
   '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -153,6 +169,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/backup_root': typeof Backup_rootRoute
+  '/backupindex': typeof BackupindexRoute
   '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -173,6 +191,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/backup_root'
+    | '/backupindex'
     | '/blog'
     | '/careers'
     | '/clients'
@@ -191,6 +211,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/backup_root'
+    | '/backupindex'
     | '/blog'
     | '/careers'
     | '/clients'
@@ -209,6 +231,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth'
+    | '/backup_root'
+    | '/backupindex'
     | '/blog'
     | '/careers'
     | '/clients'
@@ -229,6 +253,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  Backup_rootRoute: typeof Backup_rootRoute
+  BackupindexRoute: typeof BackupindexRoute
   BlogRoute: typeof BlogRoute
   CareersRoute: typeof CareersRoute
   ClientsRoute: typeof ClientsRoute
@@ -313,6 +339,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/backupindex': {
+      id: '/backupindex'
+      path: '/backupindex'
+      fullPath: '/backupindex'
+      preLoaderRoute: typeof BackupindexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/backup_root': {
+      id: '/backup_root'
+      path: '/backup_root'
+      fullPath: '/backup_root'
+      preLoaderRoute: typeof Backup_rootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -395,6 +435,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  Backup_rootRoute: Backup_rootRoute,
+  BackupindexRoute: BackupindexRoute,
   BlogRoute: BlogRoute,
   CareersRoute: CareersRoute,
   ClientsRoute: ClientsRoute,
@@ -409,3 +451,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

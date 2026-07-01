@@ -25,7 +25,10 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link to="/" className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
             Go home
           </Link>
         </div>
@@ -49,8 +52,21 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Something went wrong. Try again or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Try again</button>
-          <a href="/" className="rounded-md border border-input px-4 py-2 text-sm font-medium">Go home</a>
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="rounded-md border border-input px-4 py-2 text-sm font-medium"
+          >
+            Go home
+          </a>
         </div>
       </div>
     </div>
@@ -62,24 +78,70 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mahaveer Power Solutions — Renewable Energy Infrastructure & EPC" },
-      { name: "description", content: "EPC contracting, utility-scale solar, wind energy infrastructure, 220kV/400kV transmission lines, substations and grid connectivity across India." },
+      // Updated title
+      {
+        title:
+          "Mahaveer Power Solutions | Utility-Scale EPC, Transmission & Renewable Infrastructure",
+      },
+      // Updated description
+      {
+        name: "description",
+        content:
+          "Mahaveer Power Solutions is a leading EPC contractor delivering utility-scale solar parks, wind infrastructure, 220kV–400kV transmission lines, AIS/GIS substations, ROW liaisoning and turnkey grid connectivity solutions across India.",
+      },
       { name: "author", content: "Mahaveer Power Solutions" },
-      { property: "og:title", content: "Mahaveer Power Solutions — Renewable Energy Infrastructure & EPC" },
-      { property: "og:description", content: "EPC contracting, utility-scale solar, wind energy infrastructure, 220kV/400kV transmission lines, substations and grid connectivity across India." },
+      // Theme color
+      { name: "theme-color", content: "#07172C" },
+      // Open Graph
+      {
+        property: "og:title",
+        content:
+          "Mahaveer Power Solutions | Utility-Scale EPC, Transmission & Renewable Infrastructure",
+      },
+      {
+        property: "og:description",
+        content:
+          "Mahaveer Power Solutions is a leading EPC contractor delivering utility-scale solar parks, wind infrastructure, 220kV–400kV transmission lines, AIS/GIS substations, ROW liaisoning and turnkey grid connectivity solutions across India.",
+      },
       { property: "og:type", content: "website" },
+      // Replace CDN image with local hero image
+      { property: "og:image", content: "/hero.png" },
+      // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Mahaveer Power Solutions — Renewable Energy Infrastructure & EPC" },
-      { name: "twitter:description", content: "EPC contracting, utility-scale solar, wind energy infrastructure, 220kV/400kV transmission lines, substations and grid connectivity across India." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6be116fd-682e-4260-ba23-293388453943/id-preview-1e479be4--c7914a1e-6d93-4b83-8893-645562cacd03.lovable.app-1782891808948.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6be116fd-682e-4260-ba23-293388453943/id-preview-1e479be4--c7914a1e-6d93-4b83-8893-645562cacd03.lovable.app-1782891808948.png" },
+      {
+        name: "twitter:title",
+        content:
+          "Mahaveer Power Solutions | Utility-Scale EPC, Transmission & Renewable Infrastructure",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Mahaveer Power Solutions is a leading EPC contractor delivering utility-scale solar parks, wind infrastructure, 220kV–400kV transmission lines, AIS/GIS substations, ROW liaisoning and turnkey grid connectivity solutions across India.",
+      },
+      { name: "twitter:image", content: "/hero.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      // SVG favicon
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      // Apple touch icon
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      // Canonical URL
+      { rel: "canonical", href: "https://mahaveerpower.com" },
+      // Preload critical images
+      { rel: "preload", href: "/hero.png", as: "image" },
+      { rel: "preload", href: "/logo.png", as: "image" },
+      // Fonts
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +168,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-dvh flex-col bg-background">
+      {/* Dark navy background to prevent white flash */}
+      <div className="flex min-h-dvh flex-col bg-[#07172C]">
         <SiteHeader />
         <main className="flex-1">
           <Outlet />

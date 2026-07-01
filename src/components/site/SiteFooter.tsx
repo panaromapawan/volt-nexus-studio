@@ -39,9 +39,9 @@ export function SiteFooter() {
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.15em] text-white/80">Contact</div>
           <ul className="mt-5 space-y-3 text-sm text-white/70">
-            <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-gold" /> Rajasthan, India</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-gold" /> +91 000 000 0000</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-gold" /> info@mahaveerpower.in</li>
+            <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-gold" /> 6, NEHRUNAGAR, POKARAN, DIST. – JAISALMER (RAJ.) 345021</li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-gold" /> +91 829 090 9030</li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-gold" /> mahaveerpower18@gmail.com</li>
           </ul>
           <Link to="/contact" className="mt-6 inline-flex items-center rounded-md bg-gold px-4 py-2 text-sm font-semibold text-gold-foreground hover:brightness-95">
             Request a Quote
