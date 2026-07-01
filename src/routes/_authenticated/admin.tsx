@@ -148,11 +148,12 @@ function EntityManager({ entity }: { entity: EntityKey }) {
         payload[f.key] = Number(payload[f.key]);
       }
     });
+    const client = supabase as any;
     let error;
     if (editingId) {
-      ({ error } = await supabase.from(entity).update(payload).eq("id", editingId));
+      ({ error } = await client.from(entity).update(payload).eq("id", editingId));
     } else {
-      ({ error } = await supabase.from(entity).insert(payload));
+      ({ error } = await client.from(entity).insert(payload));
     }
     if (error) return toast.error(error.message);
     toast.success("Saved");
