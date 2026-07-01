@@ -69,7 +69,7 @@ function ServiceDetail() {
               <div className="mt-8 border-t border-border pt-6">
                 <div className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Related</div>
                 <ul className="mt-3 space-y-2">
-                  {related.map((s) => (
+                  {related.map((s: { slug: string; title: string }) => (
                     <li key={s.slug}>
                       <Link to="/services/$slug" params={{ slug: s.slug }} className="text-sm text-navy-deep hover:text-gold">→ {s.title}</Link>
                     </li>
